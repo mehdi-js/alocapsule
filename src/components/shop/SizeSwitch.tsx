@@ -28,7 +28,7 @@ export function SizeSwitch({
               className={cn(
                 "inline-flex min-w-11 justify-center rounded-full border px-3.5 py-1.5 transition",
                 item.current
-                  ? "border-brand-strong bg-brand-strong text-on-brand font-bold"
+                  ? "border-action bg-action text-on-brand font-bold"
                   : "border-control text-ink-soft hover:border-strong",
               )}
             >

@@ -16,6 +16,7 @@ export function BannerImage({
   className,
   placeholderClassName,
   priority = false,
+  fit = "cover",
 }: {
   images: BannerImages;
   alt: string;
@@ -26,6 +27,8 @@ export function BannerImage({
   placeholderClassName?: string;
   /** تصویر بالای صفحه (LCP) زودتر بارگذاری شود */
   priority?: boolean;
+  /** `contain` برای تصویر با پس‌زمینه‌ی شفاف (بدون برش)؛ پیش‌فرض `cover` */
+  fit?: "cover" | "contain";
 }) {
   const desktop = images.desktop ?? images.mobile;
   const mobile = images.mobile ?? images.desktop;
@@ -49,7 +52,10 @@ export function BannerImage({
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"
-        className="h-full w-full object-cover"
+        className={cn(
+          "h-full w-full",
+          fit === "contain" ? "object-contain" : "object-cover",
+        )}
       />
     </picture>
   );

@@ -31,7 +31,7 @@ export async function Footer() {
     .map((page) => ({ href: `/${page.slug}`, label: page.title }));
   const seal = enamad ? enamadUrls(enamad) : null;
   return (
-    <footer className="bg-ink text-on-media mt-12 px-5 pt-12 pb-6 lg:px-11">
+    <footer className="bg-deep text-on-media border-brand/40 relative mt-12 border-t px-5 pt-12 pb-6 lg:px-11">
       <div className="mx-auto w-full max-w-[1400px]">
         {/* موبایل: دو ستون (برند و تماس تمام‌عرض، لینک‌ها و دسته‌ها کنار هم) تا فوتر کوتاه بماند */}
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-[1.2fr_0.8fr_0.8fr_1.2fr] md:gap-10">

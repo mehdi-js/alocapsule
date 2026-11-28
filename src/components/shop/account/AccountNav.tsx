@@ -32,7 +32,7 @@ export function AccountNav() {
                 className={cn(
                   "block rounded-full border px-5 py-2.5 text-sm transition",
                   active
-                    ? "border-brand-strong bg-brand-strong text-on-brand font-bold"
+                    ? "border-action bg-action text-on-brand font-bold"
                     : "text-ink-soft border-control hover:border-strong",
                 )}
               >

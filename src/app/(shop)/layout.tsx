@@ -19,10 +19,11 @@ export default async function ShopLayout({
   const { phone } = await getBusinessSettings();
   return (
     <ShopProviders>
-      <div className="flex min-h-screen flex-col pb-24 md:pb-0">
+      {/* تم صنعتی تیره (ریدیزاین)؛ فقط فروشگاه و ورود، نه پنل ادمین */}
+      <div className="theme-industrial bg-surface text-ink flex min-h-screen flex-col pb-24 md:pb-0">
         <a
           href="#main"
-          className="bg-brand-strong text-on-brand sr-only rounded-full px-4 py-2 font-bold focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50"
+          className="bg-action text-on-brand sr-only rounded-full px-4 py-2 font-bold focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50"
         >
           پرش به محتوای اصلی
         </a>

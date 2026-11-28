@@ -42,7 +42,7 @@ export default async function SetPasswordPage({
 
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-8 px-5 py-12">
-      <Logo />
+      <Logo className="w-fit rounded-2xl bg-white px-4 py-2.5" />
       <header className="space-y-2">
         <h1 className="text-3xl font-extrabold">
           {hasPassword ? "رمز عبور جدید" : "رمز عبور می‌گذارید؟"}

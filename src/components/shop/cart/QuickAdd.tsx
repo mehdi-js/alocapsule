@@ -59,7 +59,7 @@ export function QuickAdd({ product }: { product: ProductCardDto }) {
         disabled={pending}
         aria-label={`افزودن ${product.name} به سبد`}
         aria-expanded={single ? undefined : open}
-        className="bg-brand-strong text-on-brand hover:bg-brand-strong-hover flex size-[42px] shrink-0 items-center justify-center rounded-full transition disabled:opacity-60"
+        className="bg-action text-on-brand hover:bg-action-hover flex size-[42px] shrink-0 items-center justify-center rounded-full transition disabled:opacity-60"
       >
         <PlusIcon size={18} />
       </button>

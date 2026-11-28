@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 /** دکمه‌ی اصلی: پس‌زمینه‌ی action با متن تیره */
 export const btnPrimary =
-  "inline-flex items-center justify-center gap-2.5 rounded-full bg-brand-strong px-7 py-3.5 text-[15px] font-extrabold text-on-brand transition hover:bg-brand-strong-hover disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2.5 rounded-full bg-action px-7 py-3.5 text-[15px] font-extrabold text-on-brand transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60";
 
 /**
  * دکمه‌ی اصلی فشرده (نوار چسبان موبایل، افزودن سریع). `cn` کلاس‌های متناقض را
@@ -12,7 +12,7 @@ export const btnPrimary =
  * دکمه از عرض نوار بیرون می‌زد؛ پس برای دکمه‌ی کوچک از این استفاده شود.
  */
 export const btnPrimaryCompact =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-brand-strong px-3 text-sm font-extrabold whitespace-nowrap text-on-brand transition hover:bg-brand-strong-hover disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-full bg-action px-3 text-sm font-extrabold whitespace-nowrap text-on-brand transition hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60";
 
 /** دکمه‌ی CTA روی عکس (تیره‌تر، برای خوانایی روی تصویر) */
 export const btnDeep =
@@ -38,7 +38,7 @@ export function variantPill(active: boolean): string {
   return cn(
     "rounded-full border px-5 py-3 text-[15px] transition",
     active
-      ? "border-brand-strong bg-brand-strong font-bold text-on-brand"
+      ? "border-action bg-action font-bold text-on-brand"
       : "border-control text-ink-soft hover:border-strong",
   );
 }

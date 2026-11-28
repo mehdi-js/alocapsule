@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <ShopProviders>
-      <div className="flex min-h-screen flex-col pb-24 md:pb-0">
+      <div className="theme-industrial bg-surface text-ink flex min-h-screen flex-col pb-24 md:pb-0">
         <ShopHeader />
         <main className="mx-auto flex w-full max-w-[1400px] flex-1 items-center px-5 py-12 md:px-11">
           <div

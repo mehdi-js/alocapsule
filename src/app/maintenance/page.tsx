@@ -24,13 +24,18 @@ export default async function MaintenancePage() {
   const { phone } = settings.contact;
 
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 py-16 text-center">
+    <main className="theme-industrial bg-surface text-ink bg-industrial relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 py-16 text-center">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,color-mix(in_srgb,var(--color-brand)_14%,transparent),transparent_60%)]"
       />
       <div className="relative flex max-w-md flex-col items-center gap-6">
-        <Logo size={40} href={null} priority />
+        <Logo
+          size={36}
+          href={null}
+          priority
+          className="rounded-2xl bg-white px-4 py-2"
+        />
         <span
           aria-hidden
           className="border-accent/40 bg-card flex size-20 items-center justify-center rounded-full border"

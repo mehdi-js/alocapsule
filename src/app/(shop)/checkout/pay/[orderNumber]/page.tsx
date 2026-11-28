@@ -36,8 +36,7 @@ function Banner({
       className={cn(
         "rounded-[18px] border px-5 py-4 text-sm leading-7",
         tone === "danger" && "border-danger/40 bg-danger/10 text-danger",
-        tone === "success" &&
-          "border-brand-strong/40 bg-brand-strong/10 text-ink",
+        tone === "success" && "border-brand-strong/40 bg-brand/10 text-ink",
         tone === "info" && "border-outline bg-accent/8",
       )}
     >
@@ -101,7 +100,7 @@ function Step({
   return (
     <section className={cn(panel, "flex flex-col gap-4 p-5 md:p-6")}>
       <h2 className="flex items-center gap-3 text-lg font-extrabold">
-        <span className="bg-brand-strong text-on-brand flex size-7 items-center justify-center rounded-full text-xs">
+        <span className="bg-action text-on-brand flex size-7 items-center justify-center rounded-full text-xs">
           {toPersianDigits(index)}
         </span>
         {title}

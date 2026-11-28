@@ -63,7 +63,7 @@ export default async function OrderSuccessPage({
           "flex flex-col items-center gap-4 px-6 py-10 text-center",
         )}
       >
-        <span className="bg-brand-strong text-on-brand flex size-16 items-center justify-center rounded-full">
+        <span className="bg-action text-on-brand flex size-16 items-center justify-center rounded-full">
           <CheckIcon size={30} />
         </span>
         <h1 className="text-2xl font-extrabold md:text-3xl">

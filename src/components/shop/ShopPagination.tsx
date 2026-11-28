@@ -46,7 +46,7 @@ export function ShopPagination({
             className={cn(
               item,
               value === page &&
-                "border-brand-strong bg-brand-strong text-on-brand hover:border-brand-strong font-bold",
+                "border-action bg-action text-on-brand hover:border-brand-strong font-bold",
             )}
           >
             {toPersianDigits(value)}

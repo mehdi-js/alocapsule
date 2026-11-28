@@ -46,7 +46,7 @@ export function BottomTabBar() {
           >
             <Icon size={21} />
             {href === "/cart" && cartCount > 0 ? (
-              <span className="bg-brand-strong text-on-brand absolute top-0 end-[calc(50%-20px)] flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-extrabold">
+              <span className="bg-action text-on-brand absolute top-0 end-[calc(50%-20px)] flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-extrabold">
                 {toPersianDigits(cartCount)}
               </span>
             ) : null}

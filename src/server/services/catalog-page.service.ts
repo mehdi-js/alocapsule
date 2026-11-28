@@ -11,6 +11,7 @@ import {
   type TableProduct,
 } from "@/lib/option-selection";
 import { parseOptionKey, type Selection } from "@/lib/product-options";
+import type { QuoteService } from "@/lib/quick-quote";
 import {
   orderRelated,
   parseRelatedRules,
@@ -457,6 +458,8 @@ export async function getCategoryPriceTable(
 
 export interface FeaturedCategoryDto {
   id: string;
+  /** نامک دسته (برای انتخاب آیکون کارت) */
+  slug: string;
   name: string;
   path: string;
   description: string | null;
@@ -482,6 +485,7 @@ export const listFeaturedCategories = cache(
         }
         return {
           id: category.id,
+          slug: category.slug,
           name: category.name,
           path,
           description: category.description,
@@ -491,3 +495,56 @@ export const listFeaturedCategories = cache(
     return cards.filter((card) => card !== null);
   },
 );
+
+/**
+ * داده‌ی «محاسبه و استعلام سریع» صفحه‌ی اصلی: هر دسته‌ی hub (ایندکس‌شونده‌ی
+ * دارای پرچم صفحه‌ی اصلی) یک «نوع خدمت» است و محصولاتش «اندازه»؛ ستون = تنها
+ * گروه گزینه‌ی محصول (نوع شیر / وضعیت تحویل). فقط ترکیب فعال با قیمت مثبت.
+ */
+export async function getQuickQuoteServices(notes: {
+  service: string;
+  product: string;
+}): Promise<QuoteService[]> {
+  if (isBuildWithoutDb()) return [];
+  const categories = (await findFeaturedCategories()).filter(
+    (category) => !category.noindex,
+  );
+  const services = await Promise.all(
+    categories.map(async (category) => {
+      const products = (await listCategoryTableProducts(category.id)).flatMap(
+        (product) => {
+          const option = product.options[0];
+          if (product.options.length !== 1 || !option) return [];
+          const prices: Record<string, number> = {};
+          for (const variant of product.variants) {
+            const code = variant.selection[option.code];
+            if (code && variant.price > 0) prices[code] = variant.price;
+          }
+          if (Object.keys(prices).length === 0) return [];
+          return [
+            {
+              slug: product.slug,
+              name: product.name,
+              optionName: option.name,
+              optionCode: option.code,
+              values: option.values,
+              prices,
+              kind: product.kind,
+            },
+          ];
+        },
+      );
+      if (products.length === 0) return null;
+      return {
+        key: category.slug,
+        label: category.name,
+        note: products[0]!.kind === "SERVICE" ? notes.service : notes.product,
+        products: products.map(({ kind, ...rest }) => {
+          void kind;
+          return rest;
+        }),
+      } satisfies QuoteService;
+    }),
+  );
+  return services.filter((service) => service !== null);
+}

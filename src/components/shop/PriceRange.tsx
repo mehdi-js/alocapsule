@@ -43,7 +43,7 @@ export function PriceRange({
       <div className="relative h-4">
         <div className="absolute inset-x-0 top-1.5 h-1 rounded-full bg-border-control" />
         <div
-          className="bg-brand-strong absolute top-1.5 h-1 rounded-full"
+          className="bg-action absolute top-1.5 h-1 rounded-full"
           style={{ right: `${lowPct}%`, left: `${100 - highPct}%` }}
         />
         <input

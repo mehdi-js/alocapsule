@@ -8,7 +8,7 @@ import { phoneHref } from "@/lib/site-settings";
 import { cn, toPersianDigits } from "@/lib/utils";
 
 import { useCart } from "./cart/CartProvider";
-import { CartIcon, PhoneIcon, SearchIcon, UserIcon } from "./icons";
+import { CartIcon, ChartIcon, PhoneIcon, SearchIcon, UserIcon } from "./icons";
 import { Logo } from "./Logo";
 import { type HeaderContact, MobileMenu } from "./MobileMenu";
 import { iconButton } from "./styles";
@@ -24,14 +24,15 @@ export function TopNav({ contact }: { contact: HeaderContact }) {
   const { count: cartCount, openDrawer } = useCart();
 
   return (
-    <header className="border-b border-hair">
+    <header className="bg-surface-deep border-brand/40 relative border-b">
       {/* دسکتاپ */}
-      <div className="mx-auto hidden w-full max-w-[1400px] items-center justify-between gap-8 px-11 py-4 md:flex">
-        <Logo priority size={40} />
+      <div className="mx-auto hidden w-full max-w-[1400px] items-center justify-between gap-4 px-6 py-4 md:flex lg:gap-8 lg:px-11">
+        {/* لوگوی رسمی (آبی/نارنجی) روی زمینه‌ی تیره روی کاشی روشن؛ با نسخه‌ی سفید جایگزین می‌شود */}
+        <Logo priority size={30} className="rounded-xl bg-white px-3 py-1.5" />
 
         <nav
           aria-label="منوی اصلی"
-          className="flex items-center gap-8 text-[15px]"
+          className="flex items-center gap-5 text-[15px] whitespace-nowrap lg:gap-8"
         >
           {NAV_LINKS.map((link) => {
             const active = isActiveLink(pathname, link.href);
@@ -80,13 +81,20 @@ export function TopNav({ contact }: { contact: HeaderContact }) {
           <Link href="/account" aria-label="حساب کاربری" className={iconButton}>
             <UserIcon size={19} />
           </Link>
+          <Link
+            href="/#quick-quote"
+            className="bg-action text-on-brand hover:bg-action-hover clip-chamfer ms-2 flex items-center gap-2 px-5 py-2.5 text-sm font-extrabold whitespace-nowrap transition"
+          >
+            <ChartIcon size={17} />
+            استعلام قیمت
+          </Link>
         </div>
       </div>
 
       {/* موبایل */}
       <div className="flex items-center justify-between gap-3 px-5 py-3 md:hidden">
         <MobileMenu contact={contact} />
-        <Logo size={30} />
+        <Logo size={22} className="rounded-lg bg-white px-2.5 py-1" />
         <Link href="/cart" aria-label="سبد خرید" className={iconButton}>
           <CartIcon size={18} />
           {cartCount > 0 ? <CartBadge count={cartCount} /> : null}
@@ -99,7 +107,7 @@ export function TopNav({ contact }: { contact: HeaderContact }) {
 function CartBadge({ count }: { count: number }) {
   return (
     <span /* در RTL سمت end همان چپ فیزیکی است (مطابق طراحی) */
-      className="bg-brand-strong text-on-brand absolute top-[-5px] end-[-5px] flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-extrabold"
+      className="bg-action text-on-brand absolute top-[-5px] end-[-5px] flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-extrabold"
     >
       {toPersianDigits(count)}
     </span>

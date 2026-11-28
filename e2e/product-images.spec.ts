@@ -13,7 +13,8 @@ import { db, E2E_CATEGORY_SLUG, E2E_PRODUCT_SLUG, RUN_ID } from "./support";
 
 const DIR = path.join(process.cwd(), "public", "uploads", "products");
 const BASE = `e2e-img-${RUN_ID}`;
-const keys = [`${BASE}-1`, `${BASE}-2`];
+// کلید باید با الگوی عمومیِ /api/media (`slug-N-xxxx`) جور باشد وگرنه ۴۰۴ می‌شود
+const keys = [`${BASE}-1-a1b2`, `${BASE}-2-c3d4`];
 
 /** مربع ۸۰۰: چهار ربع رنگی (برای تشخیص برش) و یک عریض ۱۶۰۰×۸۰۰ */
 async function writeImages() {
@@ -154,6 +155,14 @@ test.describe.serial("نسبت ۱:۱ تصویر محصول", () => {
     await page.goto(`/products/${E2E_PRODUCT_SLUG}`);
     const main = page.locator("img[alt='تصویر تست 1']");
     await expect(main).toBeVisible();
+    // منتظر بارگذاری واقعی تصویر (وگرنه متن alt و پس‌زمینه نمونه‌برداری می‌شود)
+    await expect
+      .poll(() =>
+        main.evaluate(
+          (img: HTMLImageElement) => img.complete && img.naturalWidth,
+        ),
+      )
+      .toBeGreaterThan(0);
     const box = (await main.boundingBox())!;
     const shot = await page.screenshot({
       clip: { x: box.x, y: box.y, width: box.width, height: box.height },
@@ -165,13 +174,12 @@ test.describe.serial("نسبت ۱:۱ تصویر محصول", () => {
       const i = (y * info.width + x) * info.channels;
       return [data[i]!, data[i + 1]!, data[i + 2]!];
     };
-    const scale = info.width / 800;
-    // گوشه‌ی بالا-چپِ تصویر آبی و گوشه‌ی پایین-راست سبز است (۴۰ پیکسل از ۸۰۰)
-    const topLeft = at(Math.round(10 * scale), Math.round(10 * scale));
-    const bottomRight = at(
-      info.width - Math.round(10 * scale),
-      info.height - Math.round(10 * scale),
-    );
+    // نمونه از لبه‌ی بالا (۴ پیکسل) و ۳.۴٪ از گوشه: داخل بلوک رنگی ۵٪، بیرون
+    // از شعاع گوشه‌ی گرد کادر و زیر دکمه‌ی اشتراک‌گذاری
+    const edge = 4;
+    const along = Math.round(info.width * 0.034);
+    const topLeft = at(along, edge);
+    const bottomRight = at(info.width - along, info.height - edge);
     expect(topLeft[2]).toBeGreaterThan(200); // آبی
     expect(bottomRight[1]).toBeGreaterThan(150); // سبز
     await context.close();

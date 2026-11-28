@@ -17,7 +17,7 @@ export function FloatingCall({ phone }: { phone: string }) {
     <a
       href={phoneHref(phone)}
       aria-label="تماس تلفنی"
-      className="bg-brand-strong text-on-brand fixed end-4 bottom-24 z-30 flex size-14 items-center justify-center rounded-full shadow-lg transition hover:bg-brand-strong-hover md:hidden"
+      className="bg-action text-on-brand fixed end-4 bottom-24 z-30 flex size-14 items-center justify-center rounded-full shadow-lg transition hover:bg-action-hover md:hidden"
     >
       <PhoneIcon size={24} />
     </a>

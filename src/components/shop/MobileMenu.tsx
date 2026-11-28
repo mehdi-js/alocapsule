@@ -59,7 +59,7 @@ export function MobileMenu({ contact }: { contact: HeaderContact }) {
         <span className="bg-ink h-0.5 w-4 rounded-sm" />
         <span className="bg-ink h-0.5 w-4 rounded-sm" />
         {/* خط سوم کوتاه با رنگ برند */}
-        <span className="bg-brand-strong me-[3px] h-0.5 w-2.5 self-end rounded-sm" />
+        <span className="bg-action me-[3px] h-0.5 w-2.5 self-end rounded-sm" />
       </button>
 
       {open ? (
@@ -70,7 +70,7 @@ export function MobileMenu({ contact }: { contact: HeaderContact }) {
           className="fixed inset-0 z-50 flex animate-[fade_250ms_ease] flex-col overflow-y-auto bg-surface-deep px-5 pt-4 pb-10"
         >
           <div className="relative flex items-center justify-between">
-            <Logo size={26} />
+            <Logo size={22} className="rounded-lg bg-white px-2.5 py-1" />
             <button
               type="button"
               onClick={() => setOpen(false)}

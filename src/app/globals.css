@@ -32,6 +32,12 @@
   --color-brand-deep-hover: #7c2d12;
   --color-brand-soft: #fff7ed;
   --color-on-brand: #ffffff;
+  /* دکمه‌ی اصلی (پس‌زمینه با متن `on-brand`)؛ جدا از brand-strong که متن/لینک است،
+     چون روی تم تیره متن باید روشن و دکمه تیره‌تر باشد */
+  --color-action: #c2410c;
+  --color-action-hover: #9a3412;
+  /* سطح تیره‌ی همیشگی (فوتر، بنر دعوت) در هر تم */
+  --color-deep: #1c1917;
   /* تأکید دوم: عنوان‌های کوچک و لینک (روی سطح روشن) */
   --color-accent: #c2410c;
   --color-accent-hover: #9a3412;
@@ -57,6 +63,203 @@
   --radius-panel: 22px;
   --radius-media: 18px;
   --radius-thumb: 14px;
+}
+
+/*
+ * تم صنعتی تیره (ریدیزاین): فقط روی پوسته‌ی فروشگاه و صفحات ورود (`theme-industrial`)؛
+ * پنل ادمین پالت خنثی خودش را دارد و تغییر نمی‌کند. فقط مقدار توکن‌ها عوض می‌شود.
+ * کنتراست (WCAG AA ≥ ۴٫۵:۱ متن معمولی): ink/muted/faint روی surface و panel،
+ * brand-strong (نارنجی روشن) روی تیره‌ها، و on-brand سفید روی action (۴٫۶:۱).
+ * `html:has(...)` تا پس‌زمینه‌ی کل صفحه (هنگام اسکرول بیش‌ازحد) هم تیره باشد.
+ */
+.theme-industrial,
+html:has(.theme-industrial) {
+  --color-surface: #0a1220;
+  --color-surface-alt: #0c1424;
+  --color-surface-alt-hover: #142036;
+  --color-surface-deep: #070d18;
+  --color-panel: #101b2d;
+  --color-card: #0e1829;
+  --color-placeholder: #14213a;
+  --color-placeholder-ink: #9fb0c8;
+  --color-brand: #f97316;
+  --color-brand-strong: #fb923c;
+  --color-brand-strong-hover: #fdba74;
+  --color-brand-deep: #b23b05;
+  --color-brand-deep-hover: #8f2f04;
+  --color-brand-soft: #26180f;
+  --color-on-brand: #ffffff;
+  --color-action: #d04608;
+  --color-action-hover: #b23b05;
+  --color-deep: #060b14;
+  --color-accent: #fb923c;
+  --color-accent-hover: #fdba74;
+  --color-on-accent: #0a1220;
+  --color-ink: #f1f5f9;
+  --color-ink-soft: #cbd5e1;
+  --color-muted: #9fb0c8;
+  --color-faint: #8a9bb5;
+  --color-danger: #f87171;
+  --color-on-media: #ffffff;
+  --color-scrim: #ea580c;
+  --color-border: #1d2a42;
+  --color-border-control: #2a3a58;
+  --color-border-outline: #3c4f73;
+  --color-border-strong: #6b7fa3;
+  --color-scrollbar: #2a3a58;
+}
+
+/* بخش روشن داخل تم تیره (نوار «محاسبه و استعلام»)؛ مقدارها همان تم پایه‌اند */
+.theme-light {
+  --color-surface: #ffffff;
+  --color-surface-alt: #fafaf9;
+  --color-surface-alt-hover: #f5f5f4;
+  --color-surface-deep: #ffffff;
+  --color-panel: #ffffff;
+  --color-card: #fafaf9;
+  --color-placeholder: #f5f5f4;
+  --color-placeholder-ink: #57534e;
+  --color-brand: #f97316;
+  --color-brand-strong: #c2410c;
+  --color-brand-strong-hover: #9a3412;
+  --color-brand-deep: #9a3412;
+  --color-brand-deep-hover: #7c2d12;
+  --color-brand-soft: #fff7ed;
+  --color-on-brand: #ffffff;
+  --color-action: #c2410c;
+  --color-action-hover: #9a3412;
+  --color-accent: #c2410c;
+  --color-accent-hover: #9a3412;
+  --color-on-accent: #ffffff;
+  --color-ink: #1c1917;
+  --color-ink-soft: #44403c;
+  --color-muted: #57534e;
+  --color-faint: #6b6560;
+  --color-danger: #b91c1c;
+  --color-border: #e7e5e4;
+  --color-border-control: #d6d3d1;
+  --color-border-outline: #a8a29e;
+  --color-border-strong: #78716c;
+  --color-scrollbar: #d6d3d1;
+  color: var(--color-ink);
+}
+
+/* زمینه‌ی صنعتی: شبکه‌ی ظریف + درخشش نارنجی (بدون تصویر) */
+@utility bg-industrial {
+  background-image:
+    radial-gradient(
+      55% 60% at 12% 30%,
+      color-mix(in srgb, var(--color-brand) 16%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      45% 55% at 90% 80%,
+      color-mix(in srgb, var(--color-brand) 8%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      color-mix(in srgb, var(--color-ink-soft) 7%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-ink-soft) 7%, transparent) 1px,
+      transparent 1px
+    );
+  background-size:
+    auto,
+    auto,
+    44px 44px,
+    44px 44px;
+}
+
+/* کادر صنعتی: گوشه‌های بریده‌ی مورب (بالا-راست و پایین-چپ) */
+@utility clip-chamfer {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% 100%,
+    18px 100%,
+    0 calc(100% - 18px)
+  );
+}
+
+/* مثلث نارنجی گوشه‌ی بالا-راست کارت */
+@utility corner-mark {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(
+      225deg,
+      var(--color-brand) 50%,
+      transparent 50%
+    );
+    opacity: 0.9;
+    pointer-events: none;
+  }
+}
+
+/* خط چین متحرک بین مراحل (جریان از راست به چپ در RTL) */
+@utility flow-line {
+  height: 2px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-brand) 0 10px,
+    transparent 10px 20px
+  );
+  background-size: 32px 2px;
+  animation: flow-bg 1.4s linear infinite;
+}
+
+/* حرکت‌های زنده؛ با prefers-reduced-motion خودکار خاموش می‌شوند */
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@keyframes flow-bg {
+  to {
+    background-position: -32px 0;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* سطوح حاشیه: مویی، کنترل، برجسته و فوکوس (مقدار از توکن‌های border) */
