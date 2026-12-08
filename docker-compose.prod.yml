@@ -20,6 +20,8 @@ x-build: &build
     ALLOW_INDEXING: ${ALLOW_INDEXING:-false}
     NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org/}
     PRISMA_ENGINES_MIRROR: ${PRISMA_ENGINES_MIRROR:-}
+    # سرور ایران به cdn.alpinelinux.org دسترسی ندارد؛ میرور آروان‌کلاد (برای غیرفعال‌کردن: ALPINE_MIRROR= در .env.production)
+    ALPINE_MIRROR: ${ALPINE_MIRROR-https://mirror.arvancloud.ir/alpine}
 
 services:
   # نام یکتا (نه `postgres`): وب‌اپ روی شبکه‌ی مشترک proxy هم هست و نام `postgres` آنجا
