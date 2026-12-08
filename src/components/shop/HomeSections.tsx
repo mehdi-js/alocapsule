@@ -8,10 +8,12 @@ import type { QuoteService } from "@/lib/quick-quote";
 import { SITE } from "@/lib/site-content";
 import { phoneHref } from "@/lib/site-settings";
 import { cn, toPersianDigits } from "@/lib/utils";
+import type { BlogCardDto } from "@/server/services/blog.service";
 import type { ProductCardDto } from "@/server/services/catalog.service";
 import type { FeaturedCategoryDto } from "@/server/services/catalog-page.service";
 
 import { BannerImage } from "./BannerImage";
+import { BlogGrid } from "./BlogCard";
 import { HeroArt } from "./HeroArt";
 import {
   ArrowIcon,
@@ -399,6 +401,24 @@ export function FeaturedProducts({
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
+      </Container>
+    </section>
+  );
+}
+
+/** آخرین مقاله‌های وبلاگ (فقط وقتی مقاله‌ی منتشرشده هست) */
+export function HomeLatestPosts({ posts }: { posts: BlogCardDto[] }) {
+  if (posts.length === 0) return null;
+  return (
+    <section aria-labelledby="home-blog" className="py-10 md:py-14">
+      <Container className="flex flex-col gap-8">
+        <SectionHeading
+          id="home-blog"
+          link={{ href: "/blog", label: "همه‌ی مقاله‌ها" }}
+        >
+          آخرین مقاله‌ها
+        </SectionHeading>
+        <BlogGrid posts={posts} headingLevel={3} />
       </Container>
     </section>
   );

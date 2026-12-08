@@ -1,6 +1,9 @@
 import sharp from "sharp";
 
 import {
+  BLOG_COVER_HEIGHT,
+  BLOG_COVER_QUALITY,
+  BLOG_COVER_WIDTH,
   MAIN_IMAGE_QUALITY,
   MAIN_IMAGE_SIZE,
   MAX_INPUT_PIXELS,
@@ -112,4 +115,27 @@ export async function processBannerImage(
     .resize({ width: maxWidth, withoutEnlargement: true })
     .webp({ quality: 80 })
     .toBuffer();
+}
+
+/**
+ * تصویر شاخص مقاله: ۱۶:۹ با برش مرکزی (WebP) + برش OG ‏۱۲۰۰×۶۳۰ (JPEG) برای
+ * اشتراک‌گذاری؛ بدون متادیتا.
+ */
+export async function processBlogCover(
+  input: Buffer,
+): Promise<{ main: Buffer; og: Buffer }> {
+  const [main, og] = await Promise.all([
+    sharp(input, { limitInputPixels: MAX_INPUT_PIXELS, failOn: "error" })
+      .rotate()
+      .resize({
+        width: BLOG_COVER_WIDTH,
+        height: BLOG_COVER_HEIGHT,
+        fit: "cover",
+        position: "attention",
+      })
+      .webp({ quality: BLOG_COVER_QUALITY })
+      .toBuffer(),
+    encodeOg(input),
+  ]);
+  return { main, og };
 }

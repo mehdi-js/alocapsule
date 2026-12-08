@@ -18,6 +18,7 @@ const NAV_ITEMS = [
   { href: "/admin/categories", label: "دسته‌بندی‌ها" },
   { href: "/admin/coupons", label: "کدهای تخفیف" },
   { href: "/admin/menus", label: "منوی شعبه‌ها" },
+  { href: "/admin/blog", label: "وبلاگ" },
   { href: "/admin/pages", label: "صفحات" },
   { href: "/admin/redirects", label: "ریدایرکت‌ها" },
   { href: "/admin/not-found", label: "خطاهای ۴۰۴" },

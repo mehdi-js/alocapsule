@@ -700,6 +700,8 @@ enum SlugEntityType {
   PRODUCT
   CATEGORY
   PAGE
+  POST
+  BLOG_CATEGORY
 }
 
 /// نامک‌های قبلی؛ آدرس قدیمی با 301 به نامک فعلی می‌رود
@@ -794,4 +796,55 @@ model VariantOptionValue {
 
   @@id([variantId, optionValueId])
   @@index([optionValueId])
+}
+
+/// دسته‌ی وبلاگ (خوشه‌ی موضوعی برای سئو): `/blog/category/[slug]`
+model BlogCategory {
+  id              String  @id @default(cuid())
+  name            String
+  slug            String  @unique
+  description     String?
+  seoTitle        String?
+  metaDescription String?
+  sortOrder       Int     @default(0)
+  isActive        Boolean @default(true)
+  noindex         Boolean @default(false)
+  updatedAt       DateTime @default(now()) @updatedAt @db.Timestamptz(3)
+
+  posts BlogPost[]
+}
+
+/// مقاله‌ی وبلاگ: `/blog/[slug]`. منتشرشده = `isPublished` و `publishedAt` ≤ اکنون
+/// (تاریخ آینده ⇒ زمان‌بندی‌شده)
+model BlogPost {
+  id          String  @id @default(cuid())
+  title       String
+  slug        String  @unique
+  /// چکیده‌ی کوتاه برای کارت‌ها و متای خودکار
+  excerpt     String?
+  /// قالب `lib/rich-text.ts` (سرتیتر، لینک، فهرست، تصویر)
+  content     String  @default("")
+  coverUrl    String?
+  coverAlt    String?
+  categoryId  String?
+  authorName  String?
+  isPublished Boolean   @default(false)
+  publishedAt DateTime? @db.Timestamptz(3)
+
+  // ── سئو (مثل Category/Product) ──
+  seoTitle          String?
+  metaDescription   String?
+  focusKeyword      String?
+  secondaryKeywords String[] @default([])
+  noindex           Boolean  @default(false)
+  /// [{question, answer}]
+  faq               Json?
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamptz(3)
+
+  category BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  @@index([isPublished, publishedAt])
+  @@index([categoryId])
 }

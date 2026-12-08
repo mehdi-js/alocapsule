@@ -26,13 +26,13 @@ export function TopNav({ contact }: { contact: HeaderContact }) {
   return (
     <header className="bg-surface-deep border-brand/40 relative border-b">
       {/* دسکتاپ */}
-      <div className="mx-auto hidden w-full max-w-[1400px] items-center justify-between gap-4 px-6 py-4 md:flex lg:gap-8 lg:px-11">
+      <div className="mx-auto hidden w-full max-w-[1400px] items-center justify-between gap-3 px-5 py-4 md:flex lg:gap-8 lg:px-11">
         {/* لوگوی رسمی (آبی/نارنجی) روی زمینه‌ی تیره روی کاشی روشن؛ با نسخه‌ی سفید جایگزین می‌شود */}
         <Logo priority size={30} className="rounded-xl bg-white px-3 py-1.5" />
 
         <nav
           aria-label="منوی اصلی"
-          className="flex items-center gap-5 text-[15px] whitespace-nowrap lg:gap-8"
+          className="flex items-center gap-4 text-[15px] whitespace-nowrap lg:gap-8"
         >
           {NAV_LINKS.map((link) => {
             const active = isActiveLink(pathname, link.href);
@@ -57,7 +57,7 @@ export function TopNav({ contact }: { contact: HeaderContact }) {
         <div className="flex items-center gap-2.5">
           <a
             href={phoneHref(contact.phone)}
-            className="text-brand-strong hover:text-brand-strong-hover me-2 flex items-center gap-2 text-[15px] font-bold whitespace-nowrap transition"
+            className="text-brand-strong hover:text-brand-strong-hover me-2 hidden items-center gap-2 xl:flex text-[15px] font-bold whitespace-nowrap transition"
           >
             <PhoneIcon size={18} />
             <span dir="ltr">{toPersianDigits(contact.phone)}</span>
@@ -83,10 +83,11 @@ export function TopNav({ contact }: { contact: HeaderContact }) {
           </Link>
           <Link
             href="/#quick-quote"
-            className="bg-action text-on-brand hover:bg-action-hover clip-chamfer ms-2 flex items-center gap-2 px-5 py-2.5 text-sm font-extrabold whitespace-nowrap transition"
+            aria-label="استعلام قیمت"
+            className="bg-action text-on-brand hover:bg-action-hover clip-chamfer ms-2 flex items-center gap-2 px-4 py-2.5 lg:px-5 text-sm font-extrabold whitespace-nowrap transition"
           >
             <ChartIcon size={17} />
-            استعلام قیمت
+            <span className="hidden lg:inline">استعلام قیمت</span>
           </Link>
         </div>
       </div>

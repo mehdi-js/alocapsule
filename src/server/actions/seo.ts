@@ -20,7 +20,7 @@ import {
 } from "./types";
 
 const targetSchema = z.object({
-  kind: z.enum(["product", "category"]),
+  kind: z.enum(["product", "category", "post"]),
   id: z.string().min(1).nullable(),
   name: z.string().max(200),
   focusKeyword: z.string().max(200).nullable(),

@@ -112,3 +112,35 @@ describe("richTextToPlain و richTextLinks", () => {
     ]);
   });
 });
+
+describe("تصویر، نقل‌قول و فهرست مطالب", () => {
+  it("تصویر فقط با آدرس داخلی یا https بلوک تصویر می‌شود", async () => {
+    const { parseRichText: parse } = await import("./rich-text");
+    expect(parse("![لوله‌کشی](/api/media/blog/a.webp)")).toEqual([
+      { type: "image", alt: "لوله‌کشی", src: "/api/media/blog/a.webp" },
+    ]);
+    expect(parse("![x](javascript:alert(1))")[0]?.type).toBe("paragraph");
+    expect(parse("![x](//evil.com/a.png)")[0]?.type).toBe("paragraph");
+  });
+
+  it("نقل‌قول چندخطی یک بلوک است", async () => {
+    const { parseRichText: parse } = await import("./rich-text");
+    const blocks = parse("> خط یک\n> خط دو\n\nمتن");
+    expect(blocks.map((block) => block.type)).toEqual(["quote", "paragraph"]);
+  });
+
+  it("فهرست مطالب فقط ## می‌گیرد و شناسه‌ها ترتیبی‌اند", async () => {
+    const { richTextOutline } = await import("./rich-text");
+    expect(richTextOutline("## الف\nمتن\n### فرعی\n## ب")).toEqual([
+      { id: "section-1", text: "الف" },
+      { id: "section-2", text: "ب" },
+    ]);
+  });
+
+  it("تصویر در متن ساده و لینک‌ها نمی‌آید", async () => {
+    const { richTextToPlain: plain, richTextLinks: links } =
+      await import("./rich-text");
+    expect(plain("متن\n\n![alt](/api/media/blog/a.webp)")).toBe("متن\n\n");
+    expect(links("![alt](/api/media/blog/a.webp)")).toEqual([]);
+  });
+});

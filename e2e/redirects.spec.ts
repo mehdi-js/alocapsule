@@ -84,7 +84,6 @@ test.describe("ریدایرکت‌های سایت قبلی", () => {
       ["/about-us/", "/about"],
       ["/dashboard/", "/account"],
       ["/auth", "/login"],
-      ["/blog/", "/"],
       [
         encodeURI("/product/خرید-کپسول-گاز-11-کیلویی/"),
         "/products/buy-gas-capsule-11kg",

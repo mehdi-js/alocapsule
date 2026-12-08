@@ -63,7 +63,6 @@ export const SEED_REDIRECTS: SeedRedirect[] = [
   { from: "/about-us/", to: "/about" },
   { from: "/dashboard/", to: "/account" },
   { from: "/auth", to: "/login" },
-  { from: "/blog/", to: "/" },
   // `/contact/` ⇒ `/contact` و `/cart/` ⇒ `/cart` ردیف نمی‌خواهند: بعد از
   // نرمال‌سازی مبدأ و مقصد یکی است و اسلش انتهایی را middleware با 308 برمی‌دارد.
 ];

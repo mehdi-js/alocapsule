@@ -64,10 +64,15 @@ export function bannerImageKey(id: string): string {
   return `banners/${id}${MAIN_SUFFIX}`;
 }
 
+/** تصویر شاخص و تصاویر داخل متن مقاله‌ی وبلاگ (`-og.jpg` فقط برای تصویر شاخص) */
+export function blogImageKey(id: string): string {
+  return `blog/${id}${MAIN_SUFFIX}`;
+}
+
 const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
 const PRODUCT_BASE = `(?:${UUID}|[a-z0-9]+(?:-[a-z0-9]+)*-\\d{1,3}-[0-9a-f]{4})`;
 const PUBLIC_MEDIA_KEY = new RegExp(
-  `^(?:products/${PRODUCT_BASE}(?:-thumb\\.webp|\\.webp|-og\\.jpg)|(?:menu|banners)/${UUID}\\.webp)$`,
+  `^(?:products/${PRODUCT_BASE}(?:-thumb\\.webp|\\.webp|-og\\.jpg)|(?:menu|banners)/${UUID}\\.webp|blog/${UUID}(?:\\.webp|-og\\.jpg))$`,
 );
 
 /**

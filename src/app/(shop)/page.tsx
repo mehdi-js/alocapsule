@@ -8,6 +8,7 @@ import {
   HomeCta,
   HomeCustomers,
   HomeHero,
+  HomeLatestPosts,
   HomeQuickQuote,
   HomeStats,
   HomeSteps,
@@ -25,6 +26,7 @@ import { BRAND_TAGLINE } from "@/lib/seo/settings";
 import { socialLinks } from "@/lib/site-settings";
 import { toPersianDigits } from "@/lib/utils";
 import { getBanners } from "@/server/services/banner.service";
+import { getLatestPosts } from "@/server/services/blog.service";
 import {
   getLocalBusinessJsonLd,
   profileUrls,
@@ -65,6 +67,7 @@ export default async function HomePage() {
     business,
     tokens,
     localBusiness,
+    latestPosts,
   ] = await Promise.all([
     listFeaturedProducts(),
     listFeaturedCategories(),
@@ -76,6 +79,7 @@ export default async function HomePage() {
     getBusinessSettings(),
     getContentTokenValues(),
     getLocalBusinessJsonLd(),
+    getLatestPosts(3),
   ]);
   const quoteServices = await getQuickQuoteServices({
     service: business.priceIncludesNote,
@@ -133,6 +137,7 @@ export default async function HomePage() {
       />
       <HomeSteps home={home} />
       <FeaturedProducts title={home.featuredTitle} products={featured} />
+      <HomeLatestPosts posts={latestPosts} />
       <HomeAbout home={home} images={banners.images.story} />
       <HomeCustomers home={home} />
       <HomeStats home={home} />

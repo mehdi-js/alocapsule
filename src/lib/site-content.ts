@@ -35,10 +35,11 @@ export const SOCIAL = [
   { label: "واتساپ", href: "https://wa.me/", icon: "whatsapp" },
 ] as const;
 
-/** لینک‌های منوی اصلی (وبلاگ طبق سند به نسخه ۲ موکول شده است) */
+/** لینک‌های منوی اصلی */
 export const NAV_LINKS = [
   { href: "/", label: "صفحه اصلی" },
   { href: "/products", label: "فروشگاه" },
+  { href: "/blog", label: "وبلاگ" },
   { href: "/about", label: "درباره ما" },
   { href: "/contact", label: "تماس با ما" },
 ] as const;

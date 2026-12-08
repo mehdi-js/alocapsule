@@ -29,3 +29,9 @@ export const RECEIPT_IMAGE_QUALITY = 85;
 /** تصویر بندانگشتی منوی شعبه: مربع (برش مرکزی)، دو برابر اندازه‌ی نمایش برای صفحه‌های رتینا */
 export const MENU_IMAGE_SIZE = 320;
 export const MENU_IMAGE_QUALITY = 80;
+
+/** تصویر شاخص مقاله (۱۶:۹، برش مرکزی) و تصاویر داخل متن مقاله (فقط کوچک‌سازی) */
+export const BLOG_COVER_WIDTH = 1600;
+export const BLOG_COVER_HEIGHT = 900;
+export const BLOG_COVER_QUALITY = 80;
+export const BLOG_INLINE_MAX_WIDTH = 1600;

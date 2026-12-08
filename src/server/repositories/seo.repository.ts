@@ -14,16 +14,31 @@ export async function listSeoIndex(): Promise<SeoIndexEntry[]> {
     seoTitle: true,
     metaDescription: true,
   } as const;
-  const [products, categories] = await Promise.all([
+  const [products, categories, posts] = await Promise.all([
     db.product.findMany({
       where: { archivedAt: null },
       select: { ...select, categoryId: true, description: true },
     }),
     db.category.findMany({ select }),
+    // مقاله‌ها هم با محصول/دسته بر سر کلمه‌ی کانونی رقابت می‌کنند (cannibalization)
+    db.blogPost.findMany({
+      select: {
+        id: true,
+        title: true,
+        focusKeyword: true,
+        seoTitle: true,
+        metaDescription: true,
+      },
+    }),
   ]);
   return [
     ...products.map((p) => ({ kind: "product" as const, ...p })),
     ...categories.map((c) => ({ kind: "category" as const, ...c })),
+    ...posts.map(({ title, ...p }) => ({
+      kind: "post" as const,
+      name: title,
+      ...p,
+    })),
   ];
 }
 

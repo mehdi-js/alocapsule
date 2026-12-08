@@ -72,7 +72,8 @@ describe("ریدایرکت‌های سایت قبلی روی دیتابیس", ()
       to: "/account",
     });
     expect(await match("/auth")).toEqual({ kind: "redirect", to: "/login" });
-    expect(await match("/blog/")).toEqual({ kind: "redirect", to: "/" });
+    // /blog دیگر ریدایرکت نیست (وبلاگ واقعی است)
+    expect(await match("/blog/")).toBeNull();
     expect(await match("/about-us/")).toEqual({
       kind: "redirect",
       to: "/about",

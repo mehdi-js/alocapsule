@@ -285,3 +285,45 @@ export function businessLocationJsonLd(
     sameAs: input.sameAs?.length ? input.sameAs : undefined,
   };
 }
+
+export interface BlogPostingInput {
+  siteUrl: string;
+  title: string;
+  description: string | null;
+  path: string;
+  imageUrl: string | null;
+  publishedAt: Date;
+  modifiedAt: Date;
+  authorName: string | null;
+  section: string | null;
+  wordCount: number;
+}
+
+/**
+ * مقاله‌ی وبلاگ (BlogPosting). نویسنده‌ی نامشخص ⇒ خود سازمان؛ ناشر همیشه
+ * سازمان صفحه‌ی اصلی (`#organization`).
+ */
+export function blogPostingJsonLd(input: BlogPostingInput): JsonObject {
+  const organization = {
+    "@id": absoluteUrl("/#organization", input.siteUrl),
+  };
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: input.title,
+    description: real(input.description),
+    image: input.imageUrl
+      ? [absoluteUrl(input.imageUrl, input.siteUrl)]
+      : undefined,
+    datePublished: input.publishedAt.toISOString(),
+    dateModified: input.modifiedAt.toISOString(),
+    author: input.authorName
+      ? { "@type": "Person", name: input.authorName }
+      : organization,
+    publisher: organization,
+    mainEntityOfPage: absoluteUrl(input.path, input.siteUrl),
+    articleSection: real(input.section),
+    wordCount: input.wordCount || undefined,
+    inLanguage: "fa-IR",
+  };
+}

@@ -19,6 +19,7 @@ function optionalText(label: string, max: number) {
 export const RESERVED_PAGE_SLUGS = new Set([
   "products",
   "category",
+  "blog",
   "cart",
   "checkout",
   "account",

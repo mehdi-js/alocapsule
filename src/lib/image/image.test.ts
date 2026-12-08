@@ -7,7 +7,7 @@ import {
   OG_IMAGE_WIDTH,
   THUMB_IMAGE_SIZE,
 } from "./config";
-import { processProductImage } from "./process";
+import { processBlogCover, processProductImage } from "./process";
 import { detectImageType } from "./sniff";
 import {
   ogImageKey,
@@ -157,6 +157,8 @@ describe("publicMediaContentType (فقط فایل‌های عمومی)", () => {
     ["products/charge-butane-1-a3f9-og.jpg", "image/jpeg"],
     ["products/0f8fad5b-d9cb-469f-a165-70867728950e.webp", "image/webp"],
     ["banners/0f8fad5b-d9cb-469f-a165-70867728950e.webp", "image/webp"],
+    ["blog/0f8fad5b-d9cb-469f-a165-70867728950e.webp", "image/webp"],
+    ["blog/0f8fad5b-d9cb-469f-a165-70867728950e-og.jpg", "image/jpeg"],
   ])("%s ⇒ %s", (key, type) => {
     expect(publicMediaContentType(key)).toBe(type);
   });
@@ -167,7 +169,28 @@ describe("publicMediaContentType (فقط فایل‌های عمومی)", () => {
     "products/Capsule-1-a3f9.webp",
     "products/x-1-a3f9.png",
     "private/x.webp",
+    "blog/not-a-uuid.webp",
+    "blog/0f8fad5b-d9cb-469f-a165-70867728950e.png",
   ])("%s ⇒ ۴۰۴", (key) => {
     expect(publicMediaContentType(key)).toBeNull();
+  });
+});
+
+describe("processBlogCover", () => {
+  it("تصویر شاخص ۱۶:۹ و برش OG ‏۱۲۰۰×۶۳۰ می‌سازد", async () => {
+    const input = await makeImage(2000, 2000, "png");
+    const { main, og } = await processBlogCover(input);
+    const mainMeta = await sharp(main).metadata();
+    const ogMeta = await sharp(og).metadata();
+    expect([mainMeta.width, mainMeta.height, mainMeta.format]).toEqual([
+      1600,
+      900,
+      "webp",
+    ]);
+    expect([ogMeta.width, ogMeta.height, ogMeta.format]).toEqual([
+      OG_IMAGE_WIDTH,
+      OG_IMAGE_HEIGHT,
+      "jpeg",
+    ]);
   });
 });

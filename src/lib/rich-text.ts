@@ -8,6 +8,8 @@
  * - `- مورد` (یا `• مورد`) ⇒ فهرست
  * - `[متن](/products/example-product)` ⇒ لینک (داخلی با `/`، خارجی با https)
  * - `**متن**` ⇒ پررنگ
+ * - `![توضیح تصویر](/api/media/blog/…)` در یک خط جدا ⇒ تصویر (فقط آدرس داخلی یا https)
+ * - `> متن` ⇒ نقل‌قول/نکته
  */
 
 export type Inline =
@@ -18,7 +20,9 @@ export type Inline =
 export type Block =
   | { type: "heading"; level: 2 | 3; content: Inline[] }
   | { type: "paragraph"; lines: Inline[][] }
-  | { type: "list"; items: Inline[][] };
+  | { type: "list"; items: Inline[][] }
+  | { type: "image"; alt: string; src: string }
+  | { type: "quote"; lines: Inline[][] };
 
 const INLINE = /\*\*(.+?)\*\*|\[([^\]\n]+)\]\(([^)\s]+)\)/g;
 
@@ -60,17 +64,33 @@ export function parseRichText(source: string | null | undefined): Block[] {
   const blocks: Block[] = [];
   let paragraph: Inline[][] | null = null;
   let list: Inline[][] | null = null;
+  let quote: Inline[][] | null = null;
   const close = () => {
     if (paragraph) blocks.push({ type: "paragraph", lines: paragraph });
     if (list) blocks.push({ type: "list", items: list });
+    if (quote) blocks.push({ type: "quote", lines: quote });
     paragraph = null;
     list = null;
+    quote = null;
   };
 
   for (const raw of (source ?? "").replace(/\r\n?/g, "\n").split("\n")) {
     const line = raw.trim();
     if (!line) {
       close();
+      continue;
+    }
+    const image = /^!\[([^\]\n]*)\]\(([^)\s]+)\)$/.exec(line);
+    if (image && classifyHref(image[2]!)) {
+      close();
+      blocks.push({ type: "image", alt: image[1]!.trim(), src: image[2]! });
+      continue;
+    }
+    const quoted = /^>\s?(.+)$/.exec(line);
+    if (quoted) {
+      if (paragraph || list) close();
+      quote ??= [];
+      quote.push(parseInline(quoted[1]!));
       continue;
     }
     const heading = /^(#{2,3})\s+(.+)$/.exec(line);
@@ -90,7 +110,7 @@ export function parseRichText(source: string | null | undefined): Block[] {
       list.push(parseInline(bullet[1]!));
       continue;
     }
-    if (list) close();
+    if (list || quote) close();
     paragraph ??= [];
     paragraph.push(parseInline(line));
   }
@@ -107,6 +127,7 @@ export function richTextToPlain(source: string | null | undefined): string {
   return parseRichText(source)
     .map((block) => {
       if (block.type === "heading") return inlineText(block.content);
+      if (block.type === "image") return "";
       if (block.type === "list") return block.items.map(inlineText).join("\n");
       return block.lines.map(inlineText).join("\n");
     })
@@ -125,7 +146,33 @@ export function richTextLinks(
   for (const block of parseRichText(source)) {
     if (block.type === "heading") collect(block.content);
     else if (block.type === "list") block.items.forEach(collect);
+    else if (block.type === "image") continue;
     else block.lines.forEach(collect);
   }
   return links;
+}
+
+/** عنوان‌های `##` برای فهرست مطالب مقاله: نامک لنگر ثابت `section-N` */
+export function richTextOutline(
+  source: string | null | undefined,
+): { id: string; text: string }[] {
+  const items: { id: string; text: string }[] = [];
+  for (const block of parseRichText(source)) {
+    if (block.type === "heading" && block.level === 2) {
+      items.push({
+        id: `section-${items.length + 1}`,
+        text: inlineText(block.content),
+      });
+    }
+  }
+  return items;
+}
+
+/** تصاویر داخل متن (برای بررسی alt در تحلیلگر سئو) */
+export function richTextImages(
+  source: string | null | undefined,
+): { alt: string; src: string }[] {
+  return parseRichText(source).flatMap((block) =>
+    block.type === "image" ? [{ alt: block.alt, src: block.src }] : [],
+  );
 }

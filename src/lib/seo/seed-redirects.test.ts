@@ -23,9 +23,9 @@ const rules = new Map<string, RedirectRule>(
 );
 
 describe("seed ریدایرکت‌های سایت قبلی", () => {
-  it("۲۵ ردیف جدول ۹.۱ منهای دو ردیف خودارجاع (/contact و /cart)", () => {
-    expect(SEED_REDIRECTS).toHaveLength(25);
-    expect(new Set(rows.map((r) => r.from)).size).toBe(25);
+  it("۲۴ ردیف جدول ۹.۱ منهای ردیف‌های خودارجاع (/contact و /cart) و /blog (وبلاگ واقعی شد)", () => {
+    expect(SEED_REDIRECTS).toHaveLength(24);
+    expect(new Set(rows.map((r) => r.from)).size).toBe(24);
   });
 
   it("مبدأ نرمال‌شده: ارقام لاتین، بدون اسلش انتهایی، حروف فارسی دست‌نخورده", () => {
@@ -108,7 +108,8 @@ describe("seed ریدایرکت‌های سایت قبلی", () => {
     expect(map["/about-us"]).toBe("/about");
     expect(map["/dashboard"]).toBe("/account");
     expect(map["/auth"]).toBe("/login");
-    expect(map["/blog"]).toBe("/");
+    // وبلاگ واقعی است؛ ریدایرکت قدیمیِ /blog ← / نباید seed شود
+    expect(map["/blog"]).toBeUndefined();
     expect(map["/product/شارژ-کپسول-اکسیژن-40-کیلویی"]).toBe(
       "/products/oxygen-capsule-refill",
     );

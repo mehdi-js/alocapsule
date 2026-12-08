@@ -30,6 +30,7 @@ Volumeها: `pgdata` (دیتابیس)، `uploads` (تصاویر محصول)، `p
   ```
   سپس `sudo systemctl restart docker`.
 - **npm**: اگر `registry.npmjs.org` در دسترس نیست، `NPM_REGISTRY` را در `.env.production` روی میرور بگذارید.
+- **Alpine (apk)**: اگر `cdn.alpinelinux.org` در دسترس نیست (سرور داخل ایران)، build روی `apk add` معلق می‌ماند. compose تولید به‌طور پیش‌فرض از میرور آروان‌کلاد (`ALPINE_MIRROR`) استفاده می‌کند؛ برای میرور دیگر `ALPINE_MIRROR=<آدرس تا /alpine>` را در `.env.production` بگذارید.
 - **Prisma**: اگر دانلود موتورها (`binaries.prisma.sh`) خطا داد، `PRISMA_ENGINES_MIRROR` را تنظیم کنید.
 - اگر ساخت ایمیج روی سرور ممکن نیست، ایمیج‌ها (`alocapsule-app`، `alocapsule-tools`) را جای دیگری بسازید و با `docker save | ssh … docker load` منتقل کنید.
 

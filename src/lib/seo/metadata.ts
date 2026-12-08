@@ -65,6 +65,13 @@ function ogImages(
   ];
 }
 
+interface ArticleInput {
+  publishedTime: Date;
+  modifiedTime: Date;
+  authorName: string | null;
+  section: string | null;
+}
+
 interface PageInput {
   /** عنوان بدون برند (قالب اضافه می‌کند) */
   title: string;
@@ -73,6 +80,8 @@ interface PageInput {
   canonical: string;
   noindex?: boolean;
   image?: OgImageInput | null;
+  /** مقاله‌ی وبلاگ: `og:type=article` و زمان‌ها */
+  article?: ArticleInput;
 }
 
 function buildPage(context: SeoContext, input: PageInput): Metadata {
@@ -85,7 +94,19 @@ function buildPage(context: SeoContext, input: PageInput): Metadata {
     alternates: { canonical: url },
     robots: robotsFor(context, input.noindex),
     openGraph: {
-      type: "website",
+      ...(input.article
+        ? {
+            type: "article" as const,
+            publishedTime: input.article.publishedTime.toISOString(),
+            modifiedTime: input.article.modifiedTime.toISOString(),
+            ...(input.article.authorName
+              ? { authors: [input.article.authorName] }
+              : {}),
+            ...(input.article.section
+              ? { section: input.article.section }
+              : {}),
+          }
+        : { type: "website" as const }),
       locale: "fa_IR",
       siteName: context.brandName,
       title: fullTitle,
@@ -228,5 +249,40 @@ export function buildPageMetadata(
       ? listingCanonicalPath(page.path, page.listing)
       : page.path,
     noindex: page.noindex || page.listing?.search,
+  });
+}
+
+/** مقاله‌ی وبلاگ: canonical خودش، `og:type=article` و تصویر OG (برش ۱۲۰۰×۶۳۰) */
+export function buildArticleMetadata(
+  context: SeoContext,
+  post: {
+    title: string;
+    slug: string;
+    seoTitle: string | null;
+    metaDescription: string | null;
+    /** متن برای متای خودکار (چکیده یا ابتدای متن) */
+    text: string | null;
+    noindex: boolean;
+    image: OgImageInput | null;
+    publishedAt: Date;
+    updatedAt: Date;
+    authorName: string | null;
+    categoryName: string | null;
+  },
+): Metadata {
+  return buildPage(context, {
+    title: effectiveTitle(post.seoTitle, post.title),
+    description:
+      effectiveMeta(post.metaDescription, post.text) ||
+      context.defaultDescription,
+    canonical: `/blog/${post.slug}`,
+    noindex: post.noindex,
+    image: post.image,
+    article: {
+      publishedTime: post.publishedAt,
+      modifiedTime: post.updatedAt,
+      authorName: post.authorName,
+      section: post.categoryName,
+    },
   });
 }

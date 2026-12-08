@@ -9,7 +9,7 @@ import { effectiveTitle } from "./title";
  * کاتالوگ کوچک است و این کار از کوئری جدا برای هر فیلد ساده‌تر است.
  */
 
-export type SeoEntityKind = "product" | "category";
+export type SeoEntityKind = "product" | "category" | "post";
 
 export interface SeoIndexEntry {
   kind: SeoEntityKind;
@@ -38,6 +38,7 @@ export interface SeoTarget {
 const KIND_LABELS: Record<SeoEntityKind, string> = {
   product: "محصول",
   category: "دسته",
+  post: "مقاله",
 };
 
 export function seoEntityLabel(entry: {
