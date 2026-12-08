@@ -12,7 +12,7 @@ FROM ${NODE_IMAGE} AS deps
 WORKDIR /app
 # اگر cdn.alpinelinux.org در دسترس نیست (سرور داخل ایران): --build-arg ALPINE_MIRROR=<میرور>
 ARG ALPINE_MIRROR
-RUN if [ -n "$ALPINE_MIRROR" ]; then sed -i "s#https\?://[^/]*/alpine#$ALPINE_MIRROR#g" /etc/apk/repositories; fi
+RUN if [ -n "$ALPINE_MIRROR" ]; then sed -i -E "s#^https?://[^/]+/(alpine/)?#$ALPINE_MIRROR/#" /etc/apk/repositories; fi
 RUN apk add --no-cache libc6-compat openssl
 # اگر رجیستری npm در دسترس نیست: --build-arg NPM_REGISTRY=<میرور>
 ARG NPM_REGISTRY=https://registry.npmjs.org/
@@ -27,7 +27,7 @@ FROM ${NODE_IMAGE} AS builder
 WORKDIR /app
 # اگر cdn.alpinelinux.org در دسترس نیست (سرور داخل ایران): --build-arg ALPINE_MIRROR=<میرور>
 ARG ALPINE_MIRROR
-RUN if [ -n "$ALPINE_MIRROR" ]; then sed -i "s#https\?://[^/]*/alpine#$ALPINE_MIRROR#g" /etc/apk/repositories; fi
+RUN if [ -n "$ALPINE_MIRROR" ]; then sed -i -E "s#^https?://[^/]+/(alpine/)?#$ALPINE_MIRROR/#" /etc/apk/repositories; fi
 RUN apk add --no-cache libc6-compat openssl
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
@@ -51,7 +51,7 @@ FROM ${NODE_IMAGE} AS runner
 WORKDIR /app
 # اگر cdn.alpinelinux.org در دسترس نیست (سرور داخل ایران): --build-arg ALPINE_MIRROR=<میرور>
 ARG ALPINE_MIRROR
-RUN if [ -n "$ALPINE_MIRROR" ]; then sed -i "s#https\?://[^/]*/alpine#$ALPINE_MIRROR#g" /etc/apk/repositories; fi
+RUN if [ -n "$ALPINE_MIRROR" ]; then sed -i -E "s#^https?://[^/]+/(alpine/)?#$ALPINE_MIRROR/#" /etc/apk/repositories; fi
 RUN apk add --no-cache libc6-compat openssl \
  && addgroup -S -g 1001 nodejs && adduser -S -u 1001 -G nodejs nextjs
 ENV NODE_ENV=production \
